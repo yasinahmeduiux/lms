@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Landing Page</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Carousel Banner --- */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 450px; /* Adjust height as needed */
+            overflow: hidden;
+            background-color: #333;
+            color: white;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        .carousel-slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .carousel-slide p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .cta-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+        }
+
+        /* --- Product/Service Cards --- */
+        .cards-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #fff;
+        }
+        .cards-section h2 {
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            color: #2c3e50;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .card-content {
+            padding: 25px;
+        }
+        .card-content h3 {
+            font-size: 1.8em;
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .card-content p {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .learn-more-button {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+        .learn-more-button:hover {
+            background-color: #218838;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+        footer .social-links a {
+            color: #ecf0f1;
+            margin: 0 10px;
+            font-size: 1.5em;
+            transition: color 0.3s ease;
+        }
+        footer .social-links a:hover {
+            color: #007bff;
+        }
+
+        /* --- Info Modal --- */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .modal-content h3 {
+            color: #007bff;
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .modal-content p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .carousel-slide h1 {
+                font-size: 2.5em;
+            }
+            .carousel-slide p {
+                font-size: 1em;
+            }
+            .cards-section h2 {
+                font-size: 2em;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-content {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="carousel-container">
+            <div class="carousel-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80');">
+                <h1>Unlock Your Potential</h1>
+                <p>Innovative solutions for a brighter future.</p>
+                <a href="#services" class="cta-button">Explore Services</a>
+            </div>
+            <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1522071820075-873b1295b39b?auto=format&fit=crop&w=1400&q=80');">
+                <h1>Your Vision, Our Expertise</h1>
+                <p>Bringing your ideas to life with precision and passion.</p>
+                <button class="cta-button" onclick="openModal()">Learn More Today</button>
+            </div>
+            <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542831371-d47738318204?auto=format&fit=crop&w=1400&q=80');">
+                <h1>Seamless Integration</h1>
+                <p>Technologies that just work, effortlessly.</p>
+                <a href="#contact" class="cta-button">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="services" class="cards-section">
+            <h2>Our Services</h2>
+            <div class="container cards-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fd31ff55?auto=format&fit=crop&w=400&h=200&q=80" alt="Web Development" class="card-image">
+                    <div class="card-content">
+                        <h3>Web Development</h3>
+                        <p>Crafting responsive and dynamic websites tailored to your needs.</p>
+                        <a href="#" class="learn-more-button">Learn More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022402167b?auto=format&fit=crop&w=400&h=200&q=80" alt="UI/UX Design" class="card-image">
+                    <div class="card-content">
+                        <h3>UI/UX Design</h3>
+                        <p>Designing intuitive and engaging user experiences for your applications.</p>
+                        <a href="#" class="learn-more-button">Learn More</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=400&h=200&q=80" alt="Digital Marketing" class="card-image">
+                    <div class="card-content">
+                        <h3>Digital Marketing</h3>
+                        <p>Boosting your online presence with data-driven strategies and campaigns.</p>
+                        <a href="#" class="learn-more-button">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2023 YourCompany. All rights reserved.</p>
+            <p>123 Innovation Street, Tech City, 90210</p>
+            <p>Email: info@yourcompany.com | Phone: (123) 456-7890</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Twitter">TW</a>
+                <a href="#" aria-label="LinkedIn">IN</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">&times;</span>
+            <h3>Welcome to Our Solutions!</h3>
+            <p>Thank you for your interest. We are dedicated to providing cutting-edge technology solutions that drive success for businesses of all sizes. Our team of experts is ready to transform your ideas into reality.</p>
+            <p>Feel free to browse our services or contact us directly for a personalized consultation.</p>
+            <a href="#contact" class="cta-button" style="margin-top: 20px;" onclick="closeModal()">Contact Us</a>
+        </div>
+    </div>
+
+    <script>
+        // Carousel JavaScript
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        function showSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+            });
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1; }
+            slides[slideIndex - 1].classList.add('active');
+            setTimeout(showSlides, 5000); // Change image every 5 seconds
+        }
+
+        showSlides(); // Initialize carousel
+
+        // Modal JavaScript
+        const infoModal = document.getElementById('infoModal');
+
+        function openModal() {
+            infoModal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            infoModal.style.display = 'none';
+        }
+
+        // Close the modal if the user clicks outside of it
+        window.onclick = function(event) {
+            if (event.target == infoModal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
